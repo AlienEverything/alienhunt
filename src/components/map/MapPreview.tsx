@@ -28,7 +28,7 @@ export function MapPreview({ zones, className }: MapPreviewProps) {
   return (
     <figure className={cn("flex flex-col gap-2", className)}>
       <BaseMap key={JSON.stringify(bounds)} interactive={false} initial={{ bounds, padding: 24 }} label={t("map.previewLabel")} className="aspect-[4/3] w-full rounded-2xl border">
-        <ZoneLayers zones={zones} prefix="jh-preview" labels={false} />
+        <ZoneLayers zones={zones} prefix="ah-preview" labels={false} />
       </BaseMap>
       <figcaption className="text-xs text-pretty text-muted-foreground">{names.join(" · ")}</figcaption>
     </figure>

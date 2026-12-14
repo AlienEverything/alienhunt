@@ -5,7 +5,7 @@ export default defineConfig({
   schema: "./server/db/schema.ts",
   out: "./drizzle",
   dbCredentials: {
-    url: process.env.DATABASE_URL ?? "file:./data/jm3a.db",
+    url: process.env.DATABASE_URL ?? "file:./data/alienhunt.db",
     authToken: process.env.DATABASE_AUTH_TOKEN,
   },
 });

@@ -1,4 +1,4 @@
-# Jm3a Hunt
+# AlienHunt
 
 Real-world hide and seek for groups of 2–15 friends, played on phones with GPS. Make a group, invite friends with a link, QR code or 8-character code, draw the play area on a map, and play: roles are drawn at the start, hiders run, seekers hunt, and every capture is confirmed by both players (or by scanning the hider's code). It is a Progressive Web App: open it in the browser, optionally add it to the home screen.
 
@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. `npm run dev` starts one process: Next.js, the REST API (`/api`) and the WebSocket server (`/ws`). The SQLite database is created and migrated in `data/jm3a.db` on first start.
+Open http://localhost:3000. `npm run dev` starts one process: Next.js, the REST API (`/api`) and the WebSocket server (`/ws`). The SQLite database is created and migrated in `data/alienhunt.db` on first start.
 
 To try a whole match alone, put `ALLOW_SIM_GPS=true` in `.env`, create a match, then **Edit rules → Test match (simulated GPS)**. The lobby then offers **Add bot**; in the match you move yourself by tapping the map.
 
@@ -37,7 +37,7 @@ See `.env.example`. All are optional in development.
 |---|---|---|
 | `PORT` | `3000` | Render sets it |
 | `APP_ORIGIN` | `http://localhost:$PORT` | Your public https URL in production (Origin check for API and WebSocket) |
-| `DATABASE_URL` | `file:./data/jm3a.db` | Local SQLite file, or `libsql://…` for Turso |
+| `DATABASE_URL` | `file:./data/alienhunt.db` | Local SQLite file, or `libsql://…` for Turso |
 | `DATABASE_AUTH_TOKEN` | – | Turso token |
 | `SESSION_SECRET`, `TAG_TOKEN_SECRET` | generated in dev | **Required in production** (≥ 32 characters). In development they are generated once and kept in `data/dev-secrets.json` so restarts do not invalidate anything |
 | `NEXT_PUBLIC_MAPTILER_KEY` | – | Enables satellite and hybrid maps (MapTiler free tier). Read at build time. Without it those buttons are disabled with an explanation; no other imagery is substituted |

@@ -1,6 +1,6 @@
-# Jm3a Hunt — Technical Spec (Phases 1–4)
+# AlienHunt — Technical Spec (Phases 1–4)
 
-Product vision and full requirements: `../Jm3a Hunt PROMPT.txt` (the user's master prompt). This file records the decisions and contracts every worker builds against. Where this file and the prompt disagree, this file wins (it reflects decisions taken with the user).
+Product vision and full requirements: `../AlienHunt PROMPT.txt` (the user's master prompt). This file records the decisions and contracts every worker builds against. Where this file and the prompt disagree, this file wins (it reflects decisions taken with the user).
 
 ## 1. Goals and non-goals
 
@@ -27,7 +27,7 @@ Product vision and full requirements: `../Jm3a Hunt PROMPT.txt` (the user's mast
 | Runtime | Node 24, npm, single process |
 | Frontend | Next.js (latest stable, App Router, `src/` dir), React 19, TypeScript strict, Tailwind CSS v4, shadcn/ui, lucide-react, `motion` (restrained) |
 | Server | Custom Node HTTP server (`server/index.ts`) embedding Next's request handler; REST via Hono (`@hono/node-server`) under `/api`; WebSockets via `ws` at `/ws` |
-| DB | SQLite through `@libsql/client` + Drizzle ORM + drizzle-kit migrations. Local: `file:./data/jm3a.db`. Hosted free option: Turso (same driver, URL + token) |
+| DB | SQLite through `@libsql/client` + Drizzle ORM + drizzle-kit migrations. Local: `file:./data/alienhunt.db`. Hosted free option: Turso (same driver, URL + token) |
 | Geometry | `@turf/*` (v7), shared by client and server |
 | Validation | `zod` on every REST body and WS message |
 | Maps | MapLibre GL JS. Street: OpenFreeMap styles (free, no key). Satellite + Hybrid: MapTiler (`NEXT_PUBLIC_MAPTILER_KEY`, free tier). No key ⇒ satellite/hybrid buttons disabled with an explanation. Never substitute unlicensed tiles. |
@@ -81,7 +81,7 @@ Live locations live **only in server memory** (`MatchRuntime.locations`), cleare
 
 ## 5. Auth and authorization
 
-- Guest: `POST /api/auth/guest {displayName}` creates user + session; cookie `jh_session` (httpOnly, SameSite=Lax, Secure in production, 180 days). Token = 32 random bytes base64url; DB stores sha256.
+- Guest: `POST /api/auth/guest {displayName}` creates user + session; cookie `ah_session` (httpOnly, SameSite=Lax, Secure in production, 180 days). Token = 32 random bytes base64url; DB stores sha256.
 - Upgrade: `POST /api/auth/register {username, password}` attaches credentials to the current user (bcryptjs cost 12). `POST /api/auth/login`, `POST /api/auth/logout`.
 - Every mutating REST request: JSON body, zod-validated, Origin header must match `APP_ORIGIN` (or same host). WS upgrade: same cookie + Origin check.
 - Authorization is computed from DB membership + match role on every request. UI labels are never trusted. Group owner/admin manage members and create matches. Match host = creator (or group owner/admin) — admin powers only, never extra visibility.
@@ -237,11 +237,11 @@ Presets (built in): **Classic** (approx pings every 5 min, convert on capture, 3
 
 - Feel: minimal, calm, premium, outdoor-readable. Map is the hero on the live screen; chrome stays out of its way.
 - Type: IBM Plex Sans (UI) + IBM Plex Mono (timers, codes, numbers; tabular). IBM Plex Sans Arabic pairs later for RTL.
-- Color tokens (CSS variables, light + dark via `prefers-color-scheme` and a manual toggle): neutral ink/paper scale, one accent **Signal Orange** `#FF5A1F` (primary actions, seeker team), **Hider Teal** `#0EA5A4`, status colors (success green, warning amber, danger red). Team colors are customisable later.
+- Color tokens (CSS variables, light + dark via `prefers-color-scheme` and a manual toggle): neutral ink/paper scale, one accent **Alien Green** `#23CA18` (primary actions, seeker team), **Hider Violet** `#9B72F8`, status colors (success green, warning amber, danger red). Team colors are customisable later.
 - Zones never rely on color alone: each type has a line style + icon label (main: solid outline, faint fill; safe: green, dotted outline, shield icon; restricted: red, hatched fill, no-entry icon; jail: violet, dashed, lock icon; rescue: cyan, dash-dot, life-buoy icon; spawn: flag icon; objective/capture/control/flag: star/target icons).
 - Touch targets ≥ 44 px; bottom tab bar on mobile (Map | Players | Objectives | Events | Rules — hide irrelevant tabs); bottom sheets for detail; safe-area insets; `100dvh`.
 - Motion: CSS first, `motion` for sheets/tab transitions; 150–250 ms ease-out; respect `prefers-reduced-motion`.
-- **Target-lock role reveal** (the one showpiece animation): screen dims, all player avatars in a grid/ring; a crosshair reticle hops between avatars following `reveal.hops`/`hopMs` (fast → slow), `navigator.vibrate(8)` per hop where supported; on each seeker it snaps closed (scale 1.4 → 1, ~180 ms) with one ripple and the avatar turns Signal Orange. Then each phone shows its own full-screen role card: role name large, one-line goal, countdown (e.g. "SEEKER — find and tag every hider", "HIDER — run. Seekers are released in 5:00"). Reduced motion: no hops, crossfade straight to the result. Never a spinning wheel.
+- **Target-lock role reveal** (the one showpiece animation): screen dims, all player avatars in a grid/ring; a crosshair reticle hops between avatars following `reveal.hops`/`hopMs` (fast → slow), `navigator.vibrate(8)` per hop where supported; on each seeker it snaps closed (scale 1.4 → 1, ~180 ms) with one ripple and the avatar turns Alien Green. Then each phone shows its own full-screen role card: role name large, one-line goal, countdown (e.g. "SEEKER — find and tag every hider", "HIDER — run. Seekers are released in 5:00"). Reduced motion: no hops, crossfade straight to the result. Never a spinning wheel.
 - Quick-start preset cards start a lobby in one tap; each card also has "Customize", which opens the full host settings prefilled from that preset.
 - Logical CSS properties only (`ms/me/ps/pe/start/end`), `dir` on `<html>`, all strings from `src/i18n/en.ts`.
 

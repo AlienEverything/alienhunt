@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
 
 export const AVATAR_EMOJIS = ["🦊", "🐺", "🦉", "🐸", "🐙", "🦝", "🐯", "🐼", "🐨", "🦁", "🐵", "🦄", "🐧", "🦖", "👻", "🤖", "👽", "🥷", "🕵️", "🧭"];
-export const AVATAR_COLORS = ["#FF5A1F", "#0EA5A4", "#2563EB", "#7C3AED", "#DB2777", "#16A34A", "#CA8A04", "#475569"];
+export const AVATAR_COLORS = ["#23CA18", "#0EA5A4", "#2563EB", "#7C3AED", "#DB2777", "#DC2626", "#CA8A04", "#475569"];
 export const GROUP_ICONS = ["🏃", "🌲", "🏙️", "🏫", "🏕️", "🌃", "🎯", "🗺️", "🔦", "⚽", "🎒", "🔥"];
 
 export function EmojiGrid({ options, value, onChange, label }: { options: string[]; value: string; onChange: (v: string) => void; label: string }) {

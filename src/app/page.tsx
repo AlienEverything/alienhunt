@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MapPin, ShieldCheck, Users, Zap } from "lucide-react";
+import { Logo } from "@/components/common/Logo";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n";
@@ -16,7 +17,7 @@ export default function Landing() {
       <header className="pt-safe">
         <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-2 px-4">
           <span className="flex items-center gap-2 font-semibold tracking-tight">
-            <span aria-hidden className="size-2.5 rounded-full bg-primary" />
+            <Logo className="size-8" />
             {t("app.name")}
           </span>
           <div className="flex-1" />
@@ -52,7 +53,7 @@ export default function Landing() {
               <li key={title} className="flex flex-col gap-2 rounded-2xl border bg-card p-5">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-sm text-muted-foreground tabular">{String(i + 1).padStart(2, "0")}</span>
-                  <Icon aria-hidden className="size-4 text-primary" />
+                  <Icon aria-hidden className="size-4 text-primary-ink" />
                 </div>
                 <h3 className="font-semibold">{t(title)}</h3>
                 <p className="text-sm text-pretty text-muted-foreground">{t(body)}</p>

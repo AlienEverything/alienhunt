@@ -6,7 +6,7 @@ import { devSecret, loadConfig } from "./config";
 
 describe("dev secrets", () => {
   it("persists a generated secret and reuses it", () => {
-    const file = join(mkdtempSync(join(tmpdir(), "jh-sec-")), "nested", "dev-secrets.json");
+    const file = join(mkdtempSync(join(tmpdir(), "ah-sec-")), "nested", "dev-secrets.json");
     const a = devSecret("SESSION_SECRET", file);
     const b = devSecret("SESSION_SECRET", file);
     const tag = devSecret("TAG_TOKEN_SECRET", file);

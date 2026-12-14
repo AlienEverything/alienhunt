@@ -22,6 +22,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -44,7 +45,7 @@
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Paper / ink neutrals with a faint warm tilt; Signal Orange is the only accent. */
+/* Paper / ink neutrals with a faint warm tilt; Alien Green is the only accent. */
 :root {
   color-scheme: light;
   --background: oklch(0.982 0.003 85);
@@ -53,9 +54,10 @@
   --card-foreground: oklch(0.19 0.008 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.19 0.008 260);
-  /* #FF5A1F; ink text on it keeps AA contrast outdoors. */
-  --primary: #ff5a1f;
-  --primary-foreground: oklch(0.17 0.02 40);
+  /* Ink text on the green keeps AA contrast outdoors; green text on paper uses --primary-ink. */
+  --primary: #23ca18;
+  --primary-ink: #11750a;
+  --primary-foreground: oklch(0.17 0.02 142);
   --secondary: oklch(0.95 0.004 85);
   --secondary-foreground: oklch(0.19 0.008 260);
   --muted: oklch(0.95 0.004 85);
@@ -65,12 +67,12 @@
   --destructive: oklch(0.55 0.21 27);
   --border: oklch(0.9 0.005 85);
   --input: oklch(0.83 0.008 85);
-  --ring: #ff5a1f;
+  --ring: #14870c;
   --radius: 0.75rem;
-  --seeker: #ff5a1f;
-  --seeker-ink: oklch(0.5 0.17 38);
-  --hider: #0ea5a4;
-  --hider-ink: oklch(0.48 0.09 192);
+  --seeker: #23ca18;
+  --seeker-ink: #11750a;
+  --hider: #9b72f8;
+  --hider-ink: oklch(0.48 0.2 293);
   --success: oklch(0.55 0.15 150);
   --warning: oklch(0.6 0.15 70);
   --danger: oklch(0.55 0.21 27);
@@ -84,8 +86,9 @@
   --card-foreground: oklch(0.96 0.004 85);
   --popover: oklch(0.215 0.007 260);
   --popover-foreground: oklch(0.96 0.004 85);
-  --primary: #ff5a1f;
-  --primary-foreground: oklch(0.17 0.02 40);
+  --primary: #23ca18;
+  --primary-ink: #23ca18;
+  --primary-foreground: oklch(0.17 0.02 142);
   --secondary: oklch(0.25 0.007 260);
   --secondary-foreground: oklch(0.96 0.004 85);
   --muted: oklch(0.25 0.007 260);
@@ -95,11 +98,11 @@
   --destructive: oklch(0.7 0.18 25);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 16%);
-  --ring: #ff5a1f;
-  --seeker: #ff5a1f;
-  --seeker-ink: oklch(0.76 0.15 45);
-  --hider: #0ea5a4;
-  --hider-ink: oklch(0.78 0.1 190);
+  --ring: #23ca18;
+  --seeker: #23ca18;
+  --seeker-ink: #23ca18;
+  --hider: #9b72f8;
+  --hider-ink: oklch(0.78 0.12 293);
   --success: oklch(0.74 0.15 150);
   --warning: oklch(0.8 0.14 80);
   --danger: oklch(0.7 0.18 25);

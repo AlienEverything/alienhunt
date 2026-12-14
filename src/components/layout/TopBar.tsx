@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
+import { Logo } from "@/components/common/Logo";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -34,7 +35,7 @@ export function TopBar({ title, back, actions, wide }: TopBarProps) {
           </Button>
         ) : (
           <Link href="/dashboard" className="flex h-11 items-center gap-2 rounded-xl px-2 font-semibold tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-            <span aria-hidden className="size-2.5 rounded-full bg-primary" />
+            <Logo className="size-8" />
             {t("app.name")}
           </Link>
         )}

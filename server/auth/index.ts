@@ -5,7 +5,7 @@ import { nanoid } from "nanoid";
 import type { Db } from "../db/client";
 import { sessions, users } from "../db/schema";
 
-export const SESSION_COOKIE = "jh_session";
+export const SESSION_COOKIE = "ah_session";
 export const SESSION_TTL_MS = 180 * 24 * 3600 * 1000;
 const BCRYPT_COST = 12;
 

@@ -48,7 +48,7 @@ export interface ZoneEditorSlotProps {
 }
 
 type Tool = "select" | "circle" | "rect" | "polygon";
-const EDIT_PREFIX = "jh-edit";
+const EDIT_PREFIX = "ah-edit";
 const ROUND = (n: number) => Math.round(n / 10) * 10;
 
 /** Default new-shape size: a fifth of the visible map width. */
@@ -92,8 +92,8 @@ function FlyTo({ target }: { target: FlyTarget | null }) {
 }
 
 const DRAFT_SPECS = [
-  { id: "jh-draft-line", type: "line" as const, paint: { "line-color": "#111827", "line-width": 2, "line-dasharray": DASH_ARRAY.dashed } },
-  { id: "jh-draft-pts", type: "circle" as const, paint: { "circle-radius": 5, "circle-color": "#ffffff", "circle-stroke-color": "#111827", "circle-stroke-width": 2 } },
+  { id: "ah-draft-line", type: "line" as const, paint: { "line-color": "#111827", "line-width": 2, "line-dasharray": DASH_ARRAY.dashed } },
+  { id: "ah-draft-pts", type: "circle" as const, paint: { "circle-radius": 5, "circle-color": "#ffffff", "circle-stroke-color": "#111827", "circle-stroke-width": 2 } },
 ];
 
 function DraftLayer({ points }: { points: LngLat[] }) {
@@ -105,7 +105,7 @@ function DraftLayer({ points }: { points: LngLat[] }) {
       ]),
     [points],
   );
-  useGeoJson("jh-draft", data, DRAFT_SPECS);
+  useGeoJson("ah-draft", data, DRAFT_SPECS);
   return null;
 }
 

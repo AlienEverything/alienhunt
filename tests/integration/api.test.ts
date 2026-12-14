@@ -16,7 +16,7 @@ describe("auth", () => {
     const a = new Api(env.base);
     const res = await fetch(env.base + "/api/auth/guest", { method: "POST", headers: { origin: env.base, "content-type": "application/json" }, body: JSON.stringify({ displayName: "Sam" }) });
     const cookie = res.headers.getSetCookie()[0];
-    expect(cookie).toMatch(/^jh_session=[\w-]{43};/);
+    expect(cookie).toMatch(/^ah_session=[\w-]{43};/);
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/SameSite=Lax/i);
     expect(cookie).not.toMatch(/Secure/i); // not production
@@ -45,7 +45,7 @@ describe("auth", () => {
     // APP_ORIGIN is accepted too.
     expect((await a.req("POST", "/api/groups", { name: "X", icon: "🎯" }, { origin: "http://app.example" })).status).toBe(201);
     await expect(Sock.open(env.base, a.cookie, "https://evil.example")).rejects.toThrow(/403/);
-    await expect(Sock.open(env.base, "jh_session=nope")).rejects.toThrow(/401/);
+    await expect(Sock.open(env.base, "ah_session=nope")).rejects.toThrow(/401/);
   });
 
   it("rate-limits auth attempts per IP", async () => {

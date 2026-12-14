@@ -351,7 +351,7 @@ export function LiveMatchSlot({ view, match }: LiveMatchSlotProps) {
                 <ul className="flex flex-col gap-2">
                   {goals.map((g, i) => (
                     <li key={i} className="flex gap-3 rounded-2xl border bg-card p-4 text-base font-medium text-pretty">
-                      <Target aria-hidden className="mt-1 size-4 shrink-0 text-primary" />
+                      <Target aria-hidden className="mt-1 size-4 shrink-0 text-primary-ink" />
                       {g}
                     </li>
                   ))}
@@ -509,7 +509,7 @@ export function LiveMatchSlot({ view, match }: LiveMatchSlotProps) {
                 onClick={() => setTab(id)}
                 className={cn("flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium outline-none focus-visible:bg-muted", tab === id ? "text-foreground" : "text-muted-foreground")}
               >
-                <Icon aria-hidden className={cn("size-5", tab === id && "text-primary")} />
+                <Icon aria-hidden className={cn("size-5", tab === id && "text-primary-ink")} />
                 {t(`live.tabs.${id}`)}
               </button>
             ))}

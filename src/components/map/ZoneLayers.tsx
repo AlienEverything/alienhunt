@@ -80,7 +80,7 @@ interface ZoneLayersProps {
   issueIds?: ReadonlySet<string>;
 }
 
-export function ZoneLayers({ zones, prefix = "jh-zones", selectedId = null, dimMain, labels = true, onSelect, issueIds }: ZoneLayersProps) {
+export function ZoneLayers({ zones, prefix = "ah-zones", selectedId = null, dimMain, labels = true, onSelect, issueIds }: ZoneLayersProps) {
   const data = useMemo(() => zonesToGeoJSON(zones, { selectedId, dimMain }), [zones, selectedId, dimMain]);
   const specs = useMemo(() => zoneLayerSpecs(prefix), [prefix]);
   useGeoJson(prefix, data, specs);
@@ -99,19 +99,19 @@ export function ZoneLayers({ zones, prefix = "jh-zones", selectedId = null, dimM
 
 const DYN_SPECS = [
   {
-    id: "jh-dyn-next",
+    id: "ah-dyn-next",
     type: "line" as const,
     filter: ["==", ["get", "kind"], "next"] as ExpressionSpecification,
     paint: { "line-color": "#ffffff", "line-width": 2.5, "line-dasharray": [2, 2] },
   },
   {
-    id: "jh-dyn-cur-casing",
+    id: "ah-dyn-cur-casing",
     type: "line" as const,
     filter: ["==", ["get", "kind"], "current"] as ExpressionSpecification,
     paint: { "line-color": "#111827", "line-width": 6, "line-opacity": 0.35 },
   },
   {
-    id: "jh-dyn-cur",
+    id: "ah-dyn-cur",
     type: "line" as const,
     filter: ["==", ["get", "kind"], "current"] as ExpressionSpecification,
     paint: { "line-color": ["get", "color"] as ExpressionSpecification, "line-width": 3.5 },
@@ -128,6 +128,6 @@ export function DynamicZoneLayer({ circle, next, color }: { circle: Circle | nul
       ]),
     [circle, next, color],
   );
-  useGeoJson("jh-dyn", data, DYN_SPECS);
+  useGeoJson("ah-dyn", data, DYN_SPECS);
   return null;
 }

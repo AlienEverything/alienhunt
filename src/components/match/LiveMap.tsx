@@ -23,14 +23,14 @@ export function ago(ms: number): string {
 type Drawable = Exclude<ViewLocation, { precision: "none" }>;
 
 const ACC_SPECS = [
-  { id: "jh-acc-fill", type: "fill" as const, filter: ["==", ["get", "kind"], "acc"], paint: { "fill-color": "#3B82F6", "fill-opacity": 0.14 } },
-  { id: "jh-acc-line", type: "line" as const, filter: ["==", ["get", "kind"], "acc"], paint: { "line-color": "#3B82F6", "line-width": 1, "line-opacity": 0.6 } },
+  { id: "ah-acc-fill", type: "fill" as const, filter: ["==", ["get", "kind"], "acc"], paint: { "fill-color": "#3B82F6", "fill-opacity": 0.14 } },
+  { id: "ah-acc-line", type: "line" as const, filter: ["==", ["get", "kind"], "acc"], paint: { "line-color": "#3B82F6", "line-width": 1, "line-opacity": 0.6 } },
   // Approximate pings: translucent fill + dashed outline, never confused with an accuracy circle.
-  { id: "jh-approx-fill", type: "fill" as const, filter: ["==", ["get", "kind"], "approx"], paint: { "fill-color": ["get", "color"], "fill-opacity": 0.1 } },
-  { id: "jh-approx-line", type: "line" as const, filter: ["==", ["get", "kind"], "approx"], paint: { "line-color": ["get", "color"], "line-width": 2, "line-dasharray": [1.5, 1.5] } },
+  { id: "ah-approx-fill", type: "fill" as const, filter: ["==", ["get", "kind"], "approx"], paint: { "fill-color": ["get", "color"], "fill-opacity": 0.1 } },
+  { id: "ah-approx-line", type: "line" as const, filter: ["==", ["get", "kind"], "approx"], paint: { "line-color": ["get", "color"], "line-width": 2, "line-dasharray": [1.5, 1.5] } },
 ];
 
-const roleColor = (p?: ViewPlayer) => (p?.role === "seeker" ? "#FF5A1F" : "#0EA5A4");
+const roleColor = (p?: ViewPlayer) => (p?.role === "seeker" ? "#23CA18" : "#9B72F8");
 
 function Circles({ own, approx, players }: { own: GpsFix | null; approx: Extract<Drawable, { precision: "approx" }>[]; players: Map<string, ViewPlayer> }) {
   const data = useMemo(
@@ -41,7 +41,7 @@ function Circles({ own, approx, players }: { own: GpsFix | null; approx: Extract
       ]),
     [own, approx, players],
   );
-  useGeoJson("jh-loc", data, ACC_SPECS);
+  useGeoJson("ah-loc", data, ACC_SPECS);
   return null;
 }
 

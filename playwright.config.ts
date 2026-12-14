@@ -2,10 +2,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
-// Own port, temp DB and simulated GPS; never touches data/jm3a.db. Stop `npm run dev` first:
+// Own port, temp DB and simulated GPS; never touches data/alienhunt.db. Stop `npm run dev` first:
 // Next allows one dev server per project directory.
 const PORT = 3100;
-const db = join(tmpdir(), `jh-e2e-${Date.now()}.db`).replace(/\\/g, "/");
+const db = join(tmpdir(), `ah-e2e-${Date.now()}.db`).replace(/\\/g, "/");
 
 export default defineConfig({
   testDir: "tests/e2e",

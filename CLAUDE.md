@@ -1,4 +1,4 @@
-# Jm3a Hunt
+# AlienHunt
 
 Stack: Next.js (App Router, `src/`) + custom Node server (`server/index.ts`: Next + Hono `/api` + `ws` `/ws`) + SQLite via libSQL/Drizzle. TypeScript strict, Tailwind v4, shadcn/ui, MapLibre, turf, zod, Vitest.
 

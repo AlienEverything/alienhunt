@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: { default: t("app.name"), template: `%s · ${t("app.name")}` },
   description: t("app.tagline"),
   applicationName: t("app.name"),
-  appleWebApp: { capable: true, title: "Jm3a Hunt", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "AlienHunt", statusBarStyle: "default" },
   formatDetection: { telephone: false },
   // Next emits only `mobile-web-app-capable`; older iOS Safari still reads the apple- name.
   other: { "apple-mobile-web-app-capable": "yes" },

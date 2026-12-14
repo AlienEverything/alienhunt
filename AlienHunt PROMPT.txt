@@ -1,10 +1,10 @@
-# MASTER DEVELOPMENT PROMPT — JM3A HUNT
+# MASTER DEVELOPMENT PROMPT — ALIENHUNT
 
 ## 1. YOUR ROLE AND PRIMARY OBJECTIVE
 
 You are a senior full-stack engineer, software architect, real-time multiplayer systems developer, and UI/UX designer.
 
-Your task is to design and develop **Jm3a Hunt**, a polished, functional, location-based multiplayer game website that lets groups of friends organize and play real-world games using their phones' GPS.
+Your task is to design and develop **AlienHunt**, a polished, functional, location-based multiplayer game website that lets groups of friends organize and play real-world games using their phones' GPS.
 
 Think of a combination of:
 - Real-world Manhunt / Hide & Seek
@@ -18,7 +18,7 @@ The result must be a **real, functional web application**, not merely a UI mocku
 
 ### Development philosophy
 
-This prompt describes my vision for Jm3a Hunt, but it is **not a rigid set of rules that you must follow without judgment**.
+This prompt describes my vision for AlienHunt, but it is **not a rigid set of rules that you must follow without judgment**.
 
 You have the freedom to make independent technical and creative decisions when appropriate.
 
@@ -47,13 +47,13 @@ Otherwise, you can simply proceed with development.
 
 Do not add unnecessary discussions, research phases, questions, or recommendations.
 
-Your primary objective remains building a functional, high-quality Jm3a Hunt application.
+Your primary objective remains building a functional, high-quality AlienHunt application.
 
 ---
 
 # 2. PRODUCT IDENTITY
 
-**Product name:** Jm3a Hunt
+**Product name:** AlienHunt
 
 **Product type:** Location-based real-world multiplayer gaming platform.
 
@@ -69,7 +69,7 @@ Your primary objective remains building a functional, high-quality Jm3a Hunt app
 7. Privacy and fair competition.
 8. Fast setup: create a lobby, invite friends, configure settings, and start playing.
 
-Jm3a Hunt should feel like a real, premium product.
+AlienHunt should feel like a real, premium product.
 
 I do not want a complicated, bloated interface.
 
@@ -83,7 +83,7 @@ For example, a host should be able to start a basic Hide & Seek match using a pr
 
 ## Primary platform
 
-Build Jm3a Hunt as a **mobile-first website with Progressive Web App support**.
+Build AlienHunt as a **mobile-first website with Progressive Web App support**.
 
 Requirements:
 - Works on iPhone Safari.
@@ -430,7 +430,7 @@ Do not make secondary modes more important than the first three.
 
 # 6. ADVANCED ZONE EDITOR
 
-This is among the most important features in Jm3a Hunt.
+This is among the most important features in AlienHunt.
 
 I want the host to manipulate the gameplay area directly through an interactive map.
 
@@ -929,7 +929,7 @@ It should feel like a polished modern application.
 ## Required screens
 
 ### Landing page
-- Jm3a Hunt branding.
+- AlienHunt branding.
 - Create Group.
 - Join Group.
 - Sign In.
@@ -1250,7 +1250,7 @@ Avoid unnecessary location updates and huge real-time payloads.
 
 I prefer realistic physical gameplay over excessive virtual mechanics.
 
-Do not turn Jm3a Hunt into an RPG.
+Do not turn AlienHunt into an RPG.
 
 However, consider useful enhancements:
 
@@ -1381,7 +1381,7 @@ Build the application in manageable phases.
 - Basic win conditions.
 - Results screen.
 
-At this point, Jm3a Hunt should already be playable.
+At this point, AlienHunt should already be playable.
 
 ## Phase 4 — Advanced Zone Engine
 
@@ -1486,7 +1486,7 @@ Keep the application's central goals intact:
 
 ## 20. GETTING STARTED
 
-Your main task is to design and build Jm3a Hunt using the full specification.
+Your main task is to design and build AlienHunt using the full specification.
 
 You have the freedom to choose the most effective development workflow.
 
@@ -1506,4 +1506,4 @@ You may carry out any of these activities when they are genuinely beneficial.
 
 Prioritize actual implementation, sound engineering, usability, and a working product.
 
-**Your ultimate objective is to turn Jm3a Hunt into a complete, customizable, reliable, and enjoyable real-world multiplayer gaming website.**
+**Your ultimate objective is to turn AlienHunt into a complete, customizable, reliable, and enjoyable real-world multiplayer gaming website.**

@@ -2,7 +2,7 @@
 # Pair it with a free Turso database: Render's free disk is wiped on every deploy and restart.
 services:
   - type: web
-    name: jm3a-hunt
+    name: alien-hunt
     runtime: node
     plan: free
     buildCommand: npm ci --include=dev && npm run build
@@ -12,7 +12,7 @@ services:
       - key: NODE_VERSION
         value: "24"
       - key: APP_ORIGIN
-        sync: false # e.g. https://jm3a-hunt.onrender.com
+        sync: false # e.g. https://alien-hunt.onrender.com
       - key: DATABASE_URL
         sync: false # libsql://<db>-<org>.turso.io
       - key: DATABASE_AUTH_TOKEN

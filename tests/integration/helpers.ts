@@ -22,7 +22,7 @@ export interface TestEnv {
 }
 
 export async function startEnv(opts: { allowSim?: boolean; dbFile?: string; t?: number } = {}): Promise<TestEnv> {
-  const dir = opts.dbFile ? null : mkdtempSync(join(tmpdir(), "jh-"));
+  const dir = opts.dbFile ? null : mkdtempSync(join(tmpdir(), "ah-"));
   const dbFile = opts.dbFile ?? join(dir!, "test.db").replace(/\\/g, "/");
   const clock = { t: opts.t ?? T0 };
   const config = loadConfig({
@@ -77,7 +77,7 @@ export class Api {
     for (const c of res.headers.getSetCookie()) {
       const [pair] = c.split(";");
       const [k, v] = pair.split("=");
-      if (k === "jh_session") this.cookie = v ? `jh_session=${v}` : "";
+      if (k === "ah_session") this.cookie = v ? `ah_session=${v}` : "";
     }
     const text = await res.text();
     return { status: res.status, body: text ? JSON.parse(text) : null };

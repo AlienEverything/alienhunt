@@ -35,7 +35,7 @@ function PlayerPick({ players, onPick, busy, action }: { players: ViewPlayer[]; 
           <button type="button" disabled={busy !== null} onClick={() => onPick(p)} className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-start outline-none hover:bg-muted focus-visible:bg-muted disabled:opacity-60">
             <UserAvatar avatar={p.avatar} name={p.name} />
             <span className="min-w-0 flex-1 truncate font-medium">{p.name}</span>
-            <span className="text-sm font-semibold text-primary">{busy === p.userId ? t("live.tag.sending") : action}</span>
+            <span className="text-sm font-semibold text-primary-ink">{busy === p.userId ? t("live.tag.sending") : action}</span>
           </button>
         </li>
       ))}

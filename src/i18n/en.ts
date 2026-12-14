@@ -4,7 +4,7 @@
  */
 export const en = {
   app: {
-    name: "Jm3a Hunt",
+    name: "AlienHunt",
     tagline: "Real-world hide and seek with your friends.",
     placeholder: "The app is being built. Check back soon.",
   },
@@ -59,7 +59,7 @@ export const en = {
   auth: { signIn: "Sign in", username: "Username", password: "Password" },
   landing: {
     headline: "Hide and seek, played for real.",
-    pitch: "Jm3a Hunt turns your neighbourhood into the game board: one group, a shared play area on the map, seekers, hiders and a clock.",
+    pitch: "AlienHunt turns your neighbourhood into the game board: one group, a shared play area on the map, seekers, hiders and a clock.",
     createGroup: "Create a group",
     joinGroup: "Join a group",
     openDashboard: "Already playing? Open your groups",
@@ -199,7 +199,7 @@ export const en = {
       copyCode: "Copy code",
       copyLink: "Copy link",
       share: "Share",
-      shareText: "Join {name} on Jm3a Hunt",
+      shareText: "Join {name} on AlienHunt",
       qrLabel: "QR code with the invite link for {name}",
       regenerate: "New code and link",
       regenerateTitle: "Make a new code and link?",
@@ -328,7 +328,7 @@ export const en = {
     withdraw: "Withdraw consent",
     withdrawn: "Consent withdrawn. You share nothing and are no longer ready.",
     browserTitle: "Keep the app open",
-    browserBody: "Phones stop sharing location when the screen is locked or you switch to another app. Keep Jm3a Hunt open during the match. A keep-screen-awake option is offered once the match starts.",
+    browserBody: "Phones stop sharing location when the screen is locked or you switch to another app. Keep AlienHunt open during the match. A keep-screen-awake option is offered once the match starts.",
     when: "Location is only used from the countdown until the match ends. Withdrawing stops sharing immediately.",
     withdrawNote: "Withdrawing stops sharing immediately and removes your location from the server's memory.",
   },

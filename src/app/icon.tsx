@@ -11,5 +11,5 @@ export default async function Icon({ id }: { id: Promise<string | number> }) {
   const key = String(await id) as keyof typeof SIZES;
   const size = SIZES[key] ?? 192;
   // Maskable icons get cropped to a circle: keep the mark inside the central 80 %.
-  return new ImageResponse(<IconArt size={size} scale={key === "maskable" ? 0.56 : 0.72} />, { width: size, height: size });
+  return new ImageResponse(<IconArt size={size} scale={key === "maskable" ? 0.72 : 0.94} />, { width: size, height: size });
 }

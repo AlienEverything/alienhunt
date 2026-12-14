@@ -23,7 +23,7 @@ export function styleUrl(id: MapStyleId, dark: boolean): string {
   return `https://tiles.openfreemap.org/styles/${dark ? "dark" : "liberty"}`;
 }
 
-const STYLE_KEY = "jh-map-style";
+const STYLE_KEY = "ah-map-style";
 export function readStylePref(): MapStyleId {
   try {
     const v = localStorage.getItem(STYLE_KEY);

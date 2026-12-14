@@ -38,7 +38,7 @@ export function hopAt(starts: number[], elapsed: number): number {
 }
 
 type Phase = "hops" | "card" | "done";
-const seenKey = (v: MatchView) => `jh-reveal-${v.matchId}-${v.reveal?.startsAt ?? 0}`;
+const seenKey = (v: MatchView) => `ah-reveal-${v.matchId}-${v.reveal?.startsAt ?? 0}`;
 function wasSeen(v: MatchView) {
   try {
     return sessionStorage.getItem(seenKey(v)) === "1";
@@ -60,7 +60,7 @@ function RoleCard({ view, onDone, reduced }: { view: MatchView; onDone: () => vo
   if (!role) return null;
   const seeker = role === "seeker";
   return (
-    <div ref={el} className={cn("fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 px-6 pt-safe pb-safe text-center text-[oklch(0.17_0.02_40)]", seeker ? "bg-seeker" : "bg-hider")} role="dialog" aria-modal="true" aria-labelledby="role-card-title">
+    <div ref={el} className={cn("fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 px-6 pt-safe pb-safe text-center text-[oklch(0.17_0.02_142)]", seeker ? "bg-seeker" : "bg-hider")} role="dialog" aria-modal="true" aria-labelledby="role-card-title">
       <p className="text-sm font-semibold tracking-[0.2em] uppercase opacity-80">{t("reveal.youAre")}</p>
       <h2 id="role-card-title" className="text-6xl font-bold tracking-tight uppercase sm:text-7xl">
         {t(`roles.${role}`)}

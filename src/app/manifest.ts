@@ -5,7 +5,7 @@ import { ICON_BG } from "@/lib/app-icon";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: t("app.name"),
-    short_name: "Jm3a Hunt",
+    short_name: "AlienHunt",
     description: t("app.tagline"),
     start_url: "/dashboard",
     scope: "/",

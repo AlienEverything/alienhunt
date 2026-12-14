@@ -12,7 +12,7 @@ const EnvSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   APP_ORIGIN: z.url().optional(),
-  DATABASE_URL: z.string().min(1).default("file:./data/jm3a.db"),
+  DATABASE_URL: z.string().min(1).default("file:./data/alienhunt.db"),
   DATABASE_AUTH_TOKEN: z.string().optional(),
   SESSION_SECRET: z.string().min(32).optional(),
   TAG_TOKEN_SECRET: z.string().min(32).optional(),

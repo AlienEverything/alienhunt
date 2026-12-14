@@ -1,7 +1,7 @@
-// Jm3a Hunt service worker (production only; see src/components/layout/ServiceWorker.tsx).
+// AlienHunt service worker (production only; see src/components/layout/ServiceWorker.tsx).
 // Static build assets: cache-first. Navigations: network, then cached copy, then offline.html.
 // /api and /ws are never touched: game state and locations always come live from the server.
-const VERSION = "jh-v1";
+const VERSION = "ah-v1";
 const SHELL = ["/offline.html", "/manifest.webmanifest", "/icon/192", "/icon/512"];
 
 self.addEventListener("install", (event) => {

@@ -1,4 +1,4 @@
-# Jm3a Hunt — Build Plan (Phases 1–4)
+# AlienHunt — Build Plan (Phases 1–4)
 
 Spec: `docs/SPEC.md`. Four worker tasks (user cap: at most 4 subagents). Each task leaves the app runnable. Status is updated by the orchestrator after review.
 

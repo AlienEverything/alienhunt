@@ -10,7 +10,7 @@ import { EMPTY_USER_STATS } from "../engine/store";
 import { TERMINAL, currentMatch, matchSummary, memberCount, playerCounts, userDto } from "./dto";
 import { HttpError, readBody, requireUser, tooMany, type C, type Env } from "./util";
 
-const AVATAR_COLORS = ["#FF5A1F", "#0EA5A4", "#6366F1", "#EAB308", "#EC4899", "#22C55E", "#3B82F6", "#A855F7"];
+const AVATAR_COLORS = ["#23CA18", "#0EA5A4", "#6366F1", "#EAB308", "#EC4899", "#EF4444", "#3B82F6", "#A855F7"];
 const AVATAR_EMOJIS = ["🦊", "🐺", "🦉", "🐢", "🦅", "🐙", "🐯", "🦔", "🐸", "🐼"];
 const pick = <T>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
 // bcrypt of a random string: keeps login timing equal for unknown usernames.

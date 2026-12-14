@@ -34,7 +34,7 @@ export const DASH_ARRAY: Record<Exclude<Dash, "solid">, number[]> = {
   dashdot: [4, 2, 0.1, 2],
 };
 
-export const HATCH_IMAGE = "jh-hatch";
+export const HATCH_IMAGE = "ah-hatch";
 
 /** 16×16 diagonal hatch (drawn at 2× for crisp lines), red ink with alpha. */
 export function makeHatchImage(): { width: number; height: number; data: Uint8Array } {
