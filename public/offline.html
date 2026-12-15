@@ -23,5 +23,16 @@
       <p>AlienHunt needs a connection for matches. Your location is not shared while you are offline.</p>
       <button type="button" onclick="location.reload()">Try again</button>
     </main>
+    <script>
+      // Static page cached by the service worker: switch to Arabic when the app's language cookie says so.
+      if (/(?:^|;\s*)ah_locale=ar(?:;|$)/.test(document.cookie)) {
+        document.documentElement.lang = "ar";
+        document.documentElement.dir = "rtl";
+        document.title = "غير متصل · AlienHunt";
+        document.querySelector("h1").textContent = "أنت غير متصل";
+        document.querySelector("p").textContent = "يحتاج AlienHunt إلى اتصال لتشغيل المباريات. لا تتم مشاركة موقعك أثناء انقطاع الاتصال.";
+        document.querySelector("button").textContent = "حاول مجددًا";
+      }
+    </script>
   </body>
 </html>

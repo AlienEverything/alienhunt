@@ -1,10 +1,13 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { Duplex } from "node:stream";
 import { getRequestListener } from "@hono/node-server";
+import { isLocale, LOCALE_COOKIE, type Locale } from "@/i18n";
 import { loadConfig, type AppConfig } from "./config";
 import { createContext, type AppContext } from "./context";
 import { createApi } from "./http";
+import { parseCookies } from "./security/origin";
 import { createWsGateway } from "./ws";
 
 export interface AppServerOptions {
@@ -27,6 +30,19 @@ export interface AppServer {
 }
 
 const pathOf = (req: IncomingMessage) => (req.url ?? "/").split("?")[0];
+
+// One store per process; src/i18n reads it through globalThis because Next bundles its own copy of that module.
+const localeStore = new AsyncLocalStorage<{ locale: Locale }>();
+globalThis.__ahLocaleStore = localeStore;
+
+function requestLocale(req: IncomingMessage): Locale {
+  try {
+    const v = parseCookies(req.headers.cookie)[LOCALE_COOKIE];
+    return isLocale(v) ? v : "en";
+  } catch {
+    return "en"; // malformed %-encoding in some cookie
+  }
+}
 
 export async function createAppServer({ withNext, config = loadConfig(), now = Date.now, autoTick = true }: AppServerOptions): Promise<AppServer> {
   const ctx = await createContext(config, now);
@@ -55,7 +71,8 @@ export async function createAppServer({ withNext, config = loadConfig(), now = D
       return;
     }
     if (nextHandle) {
-      void nextHandle(req, res);
+      const handle = nextHandle;
+      void localeStore.run({ locale: requestLocale(req) }, () => handle(req, res));
       return;
     }
     res.statusCode = 404;

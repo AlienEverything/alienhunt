@@ -16,7 +16,7 @@ Product vision and full requirements: `../AlienHunt PROMPT.txt` (the user's mast
 - Host settings with progressive disclosure, validation, dependency handling, readable summary, game presets.
 - PWA (manifest, icons, service worker). Dev-only simulated GPS + bot players.
 
-**Non-goals now (planned later, engine must stay extensible):** Capture the Flag, Zone Control, shrinking-zone survival mode, infection, custom WHEN/IF/THEN rule builder, referee role, Web Push, Arabic strings, scheduled matches, leaderboards. Polygon *shrink phases* are planned; dynamic phases are circles only.
+**Non-goals now (planned later, engine must stay extensible):** Capture the Flag, Zone Control, shrinking-zone survival mode, infection, custom WHEN/IF/THEN rule builder, referee role, Web Push, scheduled matches, leaderboards. Polygon *shrink phases* are planned; dynamic phases are circles only.
 
 **Never:** virtual currencies, loot, RPG progression, secret host tracking, fake background tracking, storing location history.
 
@@ -54,7 +54,7 @@ src/shared/        PURE TypeScript domain, no IO, imported by client and server
 src/app/           Next App Router pages
 src/components/    ui/ (shadcn), layout/, map/, zones/, lobby/, match/, settings/
 src/lib/           client: api.ts, ws.ts (reconnecting client), gps.ts, time-sync.ts, utils
-src/i18n/          en.ts (all UI strings), index.ts (t(), dir)
+src/i18n/          en.ts (all UI strings), ar.ts (Arabic, same keys), index.ts (t(), locale, dir; §11 Languages)
 drizzle/           generated SQL migrations
 tests/             integration/ (server scenarios), e2e/ (Playwright)
 public/            icons, sw.js, offline.html
@@ -244,6 +244,16 @@ Presets (built in): **Classic** (approx pings every 5 min, convert on capture, 3
 - **Target-lock role reveal** (the one showpiece animation): screen dims, all player avatars in a grid/ring; a crosshair reticle hops between avatars following `reveal.hops`/`hopMs` (fast → slow), `navigator.vibrate(8)` per hop where supported; on each seeker it snaps closed (scale 1.4 → 1, ~180 ms) with one ripple and the avatar turns Alien Green. Then each phone shows its own full-screen role card: role name large, one-line goal, countdown (e.g. "SEEKER — find and tag every hider", "HIDER — run. Seekers are released in 5:00"). Reduced motion: no hops, crossfade straight to the result. Never a spinning wheel.
 - Quick-start preset cards start a lobby in one tap; each card also has "Customize", which opens the full host settings prefilled from that preset.
 - Logical CSS properties only (`ms/me/ps/pe/start/end`), `dir` on `<html>`, all strings from `src/i18n/en.ts`.
+
+### Languages (i18n)
+
+- Locales `en` (default) and `ar` (right-to-left). `src/i18n/en.ts` holds every string; `ar.ts` has the same keys (type `Dictionary`). Arabic uses Western digits: `intlLocale()` is `ar-u-nu-latn`.
+- The choice is the cookie `ah_locale` (`en` | `ar`, anything else = `en`; 1 year, `Path=/`, `SameSite=Lax`, `Secure` on https). Switching = `setLocaleCookie(locale)` then a full page navigation; there is no client-side language state.
+- Server rendering: `server/app.ts` runs Next's handler inside an `AsyncLocalStorage<{ locale }>` filled from the request cookie and published as `globalThis.__ahLocaleStore`; `getLocale()` reads it on the server and `<html lang>` in the browser, so SSR and hydration agree. The root layout reads `cookies()`, so every route renders per request (`cacheComponents: false`), and sets `<html lang dir>`, Base UI's `DirectionProvider` and the toaster's `dir`. Page titles come from `generateMetadata`. The PWA manifest stays English (manifest fetches carry no cookies).
+- Never call `t()`/`tm()` or build an `Intl` formatter at module load: it would freeze one language for the whole process. Use `intlLocale()` at call time for `Intl`, `toLocale*` and `localeCompare`.
+- Server error text never reaches the UI: REST `error.code`, WS `error.code` and ack `error` codes map through `serverErrorText(code)` to `errors.server.<code>`, unknown codes to `errors.generic`. Acks with an i18n `key` use that key.
+- Map: in Arabic, base-map symbol layers that show a name field use `["coalesce", ["get", "name:ar"], ["get", "name"]]` after every style load. MapLibre v6 shapes Arabic itself (no RTL text plugin). MapLibre's own UI strings come from i18n through the Map `locale` option.
+- `public/offline.html` is static: an inline script reads `ah_locale` and swaps in the Arabic text.
 
 ## 12. Definition of done (this build)
 

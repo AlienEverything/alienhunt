@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { cookies } from "next/headers";
+import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 import { Toaster } from "@/components/ui/sonner";
-import { dir, locale, t } from "@/i18n";
+import { getDir, getLocale, t } from "@/i18n";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -18,7 +20,7 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
-export const metadata: Metadata = {
+export const generateMetadata = (): Metadata => ({
   title: { default: t("app.name"), template: `%s · ${t("app.name")}` },
   description: t("app.tagline"),
   applicationName: t("app.name"),
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   // Next emits only `mobile-web-app-capable`; older iOS Safari still reads the apple- name.
   other: { "apple-mobile-web-app-capable": "yes" },
-};
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -40,15 +42,21 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Reading the request cookies makes every route render per request. The language itself comes from
+  // getLocale(), which server/app.ts fills from the same `ah_locale` cookie, so markup and t() agree.
+  await cookies();
+  const dir = getDir();
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}>
+    <html lang={getLocale()} dir={dir} suppressHydrationWarning className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        {children}
-        <Toaster position="top-center" />
+        <DirectionProvider direction={dir}>
+          {children}
+          <Toaster position="top-center" dir={dir} />
+        </DirectionProvider>
         <ServiceWorker />
       </body>
     </html>

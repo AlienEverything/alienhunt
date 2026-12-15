@@ -12,7 +12,7 @@ import { ackError } from "@/components/lobby/Lobby";
 import { RulesSummary } from "@/components/settings/RulesSummary";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { t, tm, type MessageParams } from "@/i18n";
+import { intlLocale, t, tm, type MessageParams } from "@/i18n";
 import { useGps, useWakeLock, type GpsState } from "@/lib/gps";
 import { formatClock, useServerNow } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
@@ -362,7 +362,7 @@ export function LiveMatchSlot({ view, match }: LiveMatchSlotProps) {
                   {feed.map((e) => (
                     <li key={e.seq} className="flex gap-3 px-4 py-3 text-sm">
                       <time className="w-16 shrink-0 pt-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground tabular" dateTime={new Date(e.at).toISOString()}>
-                        {new Date(e.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                        {new Date(e.at).toLocaleTimeString(intlLocale(), { hour: "2-digit", minute: "2-digit" })}
                       </time>
                       <span className="min-w-0 flex-1 break-words">{eventText(e, players)}</span>
                     </li>

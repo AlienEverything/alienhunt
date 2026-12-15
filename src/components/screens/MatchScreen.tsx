@@ -8,7 +8,7 @@ import { Page, TopBar } from "@/components/layout/TopBar";
 import { Lobby } from "@/components/lobby/Lobby";
 import { LiveMatchSlot } from "@/components/match/LiveMatchSlot";
 import { Results } from "@/components/match/Results";
-import { t } from "@/i18n";
+import { serverErrorText, t } from "@/i18n";
 import { ApiError, useApiQuery } from "@/lib/api";
 import { useMatch, type ConnectionStatus } from "@/lib/ws";
 
@@ -40,7 +40,7 @@ export function MatchScreen() {
   else if (info.error && !i) body = <ErrorState error={info.error} onRetry={info.reload} />;
   else if (i && state && TERMINAL.includes(state)) // Latest rules from the live view so "Play again" copies what was actually played.
     body = <Results info={view ? { ...i, name: view.name, settings: view.settings, zones: view.zones } : i} />;
-  else if (match.error && !view) body = <ErrorState error={new ApiError(0, match.error.code, match.error.message)} />;
+  else if (match.error && !view) body = <ErrorState error={new ApiError(0, match.error.code, serverErrorText(match.error.code))} />;
   else if (i && !view) body = <LoadingState rows={4} />;
   else if (i && view && SETUP.includes(view.state)) body = <Lobby view={view} info={i} match={match} />;
   // Live match is map-first and full-screen: no top bar or content column.

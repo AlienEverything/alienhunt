@@ -15,15 +15,15 @@ import { PlayerRow } from "@/components/match/PlayerRow";
 import { RulesSummary, shortRules } from "@/components/settings/RulesSummary";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { t, tm } from "@/i18n";
+import { serverErrorText, t, tm } from "@/i18n";
 import { api, errorMessage, useApiQuery } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { AckResult, UseMatch } from "@/lib/ws";
 import { ConsentSheet } from "./ConsentSheet";
 import { GpsCheckCard, useGpsCheck } from "./GpsCheck";
 
-/** Text for a failed ack: server i18n key when present, else its message. */
-export const ackError = (r: AckResult) => (r.key ? tm({ key: r.key }) : r.error === "timeout" || r.error === "offline" ? t("lobby.offlineAction") : (r.error ?? t("errors.generic")));
+/** Text for a failed ack: server i18n key when present, else UI text for its error code. */
+export const ackError = (r: AckResult) => (r.key ? tm({ key: r.key }) : r.error === "timeout" || r.error === "offline" ? t("lobby.offlineAction") : serverErrorText(r.error));
 
 function shareLine(view: MatchView) {
   const p = view.settings.visibility.pings;

@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { t } from "@/i18n";
+import { serverErrorText, t } from "@/i18n";
 
-/** Error from a REST call. `code` comes from the server's `{error: {code, message}}` body. */
+/** Error from a REST call. `code` comes from the server's `{error: {code}}` body; `message` is UI text for that code (never the server's English). */
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -59,9 +59,9 @@ export async function api<T = unknown>(path: string, opts: ApiOptions = {}): Pro
   }
 
   if (!res.ok) {
-    const err = (data as { error?: { code?: unknown; message?: unknown } } | undefined)?.error;
+    const err = (data as { error?: { code?: unknown } } | undefined)?.error;
     const code = typeof err?.code === "string" ? err.code : `http_${res.status}`;
-    const message = typeof err?.message === "string" ? err.message : t("errors.generic");
+    const message = serverErrorText(code);
     if (res.status === 401 && redirectOn401 && typeof window !== "undefined" && window.location.pathname !== "/start") {
       window.location.assign(startUrl(window.location.pathname + window.location.search));
     }

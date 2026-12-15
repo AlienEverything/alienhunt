@@ -4,7 +4,7 @@ import { ScreenFallback } from "@/components/layout/ScreenFallback";
 import { AccountScreen } from "@/components/screens/AccountScreen";
 import { t } from "@/i18n";
 
-export const metadata: Metadata = { title: t("account.title") };
+export const generateMetadata = (): Metadata => ({ title: t("account.title") });
 
 export default function Page() {
   return (

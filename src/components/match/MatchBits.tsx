@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, Trophy } from "lucide-react";
 import type { ActiveMatchDto, MatchState, MatchSummaryDto } from "@/shared";
-import { formatDuration, locale, t } from "@/i18n";
+import { formatDuration, intlLocale, t } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 const LIVE: MatchState[] = ["preflight", "countdown", "hiding", "active", "paused"];
@@ -43,8 +43,6 @@ export function CurrentMatchCard({ match, groupName }: { match: ActiveMatchDto; 
   );
 }
 
-const dateFmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
-
 export function ResultList({ matches, showGroup }: { matches: (MatchSummaryDto & { groupName?: string })[]; showGroup?: boolean }) {
   return (
     <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
@@ -62,7 +60,7 @@ export function ResultList({ matches, showGroup }: { matches: (MatchSummaryDto &
                   .join(" · ")}
               </span>
             </div>
-            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular">{dateFmt.format(m.endedAt ?? m.createdAt)}</span>
+            <span className="shrink-0 font-mono text-xs text-muted-foreground tabular">{new Date(m.endedAt ?? m.createdAt).toLocaleDateString(intlLocale(), { day: "numeric", month: "short" })}</span>
           </Link>
         </li>
       ))}

@@ -6,7 +6,7 @@ import type { FeatureCollection } from "geojson";
 import type { GeoJSONSource, LayerSpecification, Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { LngLat } from "@/shared";
-import { t } from "@/i18n";
+import { getLocale, t } from "@/i18n";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import type { MapLibre } from "./maplibre";
@@ -62,6 +62,17 @@ interface BaseMapProps {
   onReady?: (map: MlMap, ml: MapLibre) => void;
 }
 
+/**
+ * Arabic UI: base-map labels show the Arabic name, else the local one (OpenMapTiles `name:ar` / `name`).
+ * Only vector-tile symbol layers whose text uses a name field; our GeoJSON overlays are added later anyway.
+ */
+function arabicLabels(map: MlMap) {
+  for (const l of map.getStyle().layers) {
+    if (l.type !== "symbol" || map.getSource(l.source)?.type !== "vector") continue;
+    if (/"name|\{name/.test(JSON.stringify(map.getLayoutProperty(l.id, "text-field") ?? ""))) map.setLayoutProperty(l.id, "text-field", ["coalesce", ["get", "name:ar"], ["get", "name"]]);
+  }
+}
+
 /** MapLibre map: street (OpenFreeMap, light/dark with the app theme), satellite / hybrid (MapTiler). */
 export function BaseMap({ styleId = "street", interactive = true, initial, label, className, children, onReady }: BaseMapProps) {
   const el = useRef<HTMLDivElement>(null);
@@ -94,10 +105,13 @@ export function BaseMap({ styleId = "street", interactive = true, initial, label
           touchPitch: false,
           maxPitch: 0,
           cooperativeGestures: false,
+          // MapLibre's own UI strings that this map shows (canvas label, compact attribution toggle).
+          locale: { "Map.Title": t("map.canvas"), "AttributionControl.ToggleAttribution": t("map.attributionToggle") },
         });
         const m = map;
         if (interactive) m.touchZoomRotate.enableRotation();
         m.on("style.load", () => {
+          if (getLocale() === "ar") arabicLabels(m);
           if (!m.hasImage(HATCH_IMAGE)) m.addImage(HATCH_IMAGE, makeHatchImage(), { pixelRatio: 2 });
           setCtx((c) => ({ map: m, ml, styleVersion: c.styleVersion + 1 }));
         });

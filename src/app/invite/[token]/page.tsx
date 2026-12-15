@@ -4,7 +4,7 @@ import { ScreenFallback } from "@/components/layout/ScreenFallback";
 import { InviteScreen } from "@/components/screens/JoinScreens";
 import { t } from "@/i18n";
 
-export const metadata: Metadata = { title: t("invite.title") };
+export const generateMetadata = (): Metadata => ({ title: t("invite.title") });
 
 export default function Page() {
   return (

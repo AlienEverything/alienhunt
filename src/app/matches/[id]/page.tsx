@@ -4,7 +4,7 @@ import { ScreenFallback } from "@/components/layout/ScreenFallback";
 import { MatchScreen } from "@/components/screens/MatchScreen";
 import { t } from "@/i18n";
 
-export const metadata: Metadata = { title: t("match.title") };
+export const generateMetadata = (): Metadata => ({ title: t("match.title") });
 
 export default function Page() {
   return (
