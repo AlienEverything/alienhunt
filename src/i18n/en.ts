@@ -20,6 +20,7 @@ export const en = {
     back: "Back",
     cancel: "Cancel",
     close: "Close",
+    notifications: "Notifications",
     save: "Save",
     saving: "Saving…",
     creating: "Creating…",
@@ -85,6 +86,8 @@ export const en = {
   language: {
     toggle: "Switch to Arabic",
     short: "ع",
+    /** This language's own glyph: what the switch shows once the page is in the other language. */
+    current: "EN",
     name: "العربية",
   },
   connection: {

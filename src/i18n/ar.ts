@@ -24,6 +24,7 @@ export const ar: Dictionary = {
     back: "رجوع",
     cancel: "إلغاء",
     close: "إغلاق",
+    notifications: "الإشعارات",
     save: "حفظ",
     saving: "جاري الحفظ…",
     creating: "جاري الإنشاء…",
@@ -87,6 +88,7 @@ export const ar: Dictionary = {
   language: {
     toggle: "التبديل إلى الإنجليزية",
     short: "EN",
+    current: "ع",
     name: "English",
   },
   connection: {

@@ -8,13 +8,14 @@ import { Logo } from "@/components/common/Logo";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n";
 import { cn } from "@/lib/utils";
+import { LangToggle } from "./LangToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface TopBarProps {
   title?: string;
   /** Link target for the back button; `true` = browser back. Omit on top-level pages. */
   back?: string | true;
-  /** Extra actions before the theme toggle. */
+  /** Extra actions before the language and theme toggles. */
   actions?: ReactNode;
   /** Match a `<Page wide>` column. */
   wide?: boolean;
@@ -42,6 +43,7 @@ export function TopBar({ title, back, actions, wide }: TopBarProps) {
         <h1 className={cn("min-w-0 flex-1 truncate text-base font-semibold", !back && "sr-only")}>{title ?? t("app.name")}</h1>
         {!back && <div className="flex-1" />}
         {actions}
+        <LangToggle />
         <ThemeToggle />
       </div>
     </header>

@@ -149,7 +149,7 @@ export function SavedPresets({ groupId, presets, canManage, onChanged }: { group
         <label htmlFor="preset-name" className="sr-only">
           {t("group.presets.name")}
         </label>
-        <Input id="preset-name" maxLength={40} value={newName} onChange={(e) => setNewName(e.target.value)} autoFocus />
+        <Input id="preset-name" dir="auto" maxLength={40} value={newName} onChange={(e) => setNewName(e.target.value)} autoFocus />
       </Sheet>
 
       <ConfirmDialog

@@ -76,7 +76,7 @@ function RegisterForm({ onSaved }: { onSaved: () => void }) {
         <label htmlFor="reg-username" className="text-sm font-medium">
           {t("auth.username")}
         </label>
-        <Input id="reg-username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={username} onChange={(e) => setUsername(e.target.value)} aria-describedby="reg-username-help" />
+        <Input id="reg-username" dir="ltr" className="rtl:text-end" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={username} onChange={(e) => setUsername(e.target.value)} aria-describedby="reg-username-help" />
         <p id="reg-username-help" className="text-xs text-muted-foreground">
           {t("account.usernameRule")}
         </p>
@@ -85,7 +85,7 @@ function RegisterForm({ onSaved }: { onSaved: () => void }) {
         <label htmlFor="reg-password" className="text-sm font-medium">
           {t("auth.password")}
         </label>
-        <Input id="reg-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-describedby="reg-password-help" />
+        <Input id="reg-password" dir="ltr" className="rtl:text-end" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} aria-describedby="reg-password-help" />
         <p id="reg-password-help" className="text-xs text-muted-foreground">
           {t("account.passwordRule")}
         </p>
@@ -132,7 +132,7 @@ export function AccountScreen() {
             <Section title={t("account.login")}>
               {user.username ? (
                 <div className="rounded-2xl border bg-card p-4 text-sm">
-                  {t("account.signedInAs")} <span className="font-mono font-medium">@{user.username}</span>
+                  {t("account.signedInAs")} <span dir="ltr" className="font-mono font-medium">@{user.username}</span>
                 </div>
               ) : (
                 <RegisterForm onSaved={me.reload} />
@@ -149,7 +149,7 @@ export function AccountScreen() {
               </dl>
             </Section>
             <Button variant="outline" onClick={signOut} disabled={signingOut} className="self-start">
-              <LogOut aria-hidden />
+              <LogOut aria-hidden className="rtl:-scale-x-100" />
               {t("account.signOut")}
             </Button>
             {!user.username && <p className="-mt-6 text-xs text-muted-foreground">{t("account.guestSignOutWarning")}</p>}

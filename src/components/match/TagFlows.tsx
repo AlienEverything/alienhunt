@@ -82,7 +82,7 @@ function ScanOrCode({ match, qr, code, onDone }: { match: UseMatch; qr: boolean;
             {t("live.qr.codeLabel")}
           </label>
           <div className="flex gap-2">
-            <Input id="tag-code" inputMode="numeric" autoComplete="off" pattern="\d{6}" maxLength={6} value={value} onChange={(e) => setValue(e.target.value.replace(/\D/g, "").slice(0, 6))} className="font-mono text-lg tracking-[0.3em] tabular" placeholder="000000" />
+            <Input id="tag-code" dir="ltr" inputMode="numeric" autoComplete="off" pattern="\d{6}" maxLength={6} value={value} onChange={(e) => setValue(e.target.value.replace(/\D/g, "").slice(0, 6))} className="font-mono text-lg tracking-[0.3em] tabular rtl:text-end" placeholder="000000" />
             <Button type="submit" size="lg" disabled={busy || value.length !== 6}>
               {t("live.qr.submit")}
             </Button>
@@ -135,7 +135,7 @@ export function ShowCodeSheet({ open, onOpenChange, match, rescue }: { open: boo
     <Sheet open={open} onOpenChange={onOpenChange} title={rescue ? t("live.qr.rescueTitle") : t("live.qr.showTitle")} description={rescue ? t("live.qr.rescueBody") : t("live.qr.showBody")}>
       <div className="flex flex-col items-center gap-4 pb-2">
         {qr && !expired ? <QrCode value={qr.token} label={t("live.qr.qrLabel")} size={220} /> : <div className="size-[244px] animate-pulse rounded-2xl bg-muted" />}
-        <p className="font-mono text-4xl font-semibold tracking-[0.2em] tabular" aria-live="polite">
+        <p dir="ltr" className="font-mono text-4xl font-semibold tracking-[0.2em] tabular" aria-live="polite">
           {qr && !expired ? `${qr.code.slice(0, 3)} ${qr.code.slice(3)}` : "––– –––"}
         </p>
         <p className="text-sm text-muted-foreground tabular">{qr && !expired ? t("live.qr.refreshIn", { time: formatClock(qr.expiresAt - now) }) : t("common.loading")}</p>

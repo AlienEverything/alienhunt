@@ -154,6 +154,7 @@ export function MatchSetup({ groupId, presets, initialPresetId = null, initialZo
             </label>
             <Input
               id="match-name"
+              dir="auto"
               maxLength={60}
               value={name}
               autoComplete="off"
@@ -228,7 +229,7 @@ export function MatchSetup({ groupId, presets, initialPresetId = null, initialZo
           onClick={() => setSummaryOpen(true)}
           className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-xl px-2 text-start text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 lg:hidden"
         >
-          <ListChecks aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+          <ListChecks aria-hidden className="size-4 shrink-0 text-muted-foreground rtl:-scale-x-100" />
           <span className="truncate text-muted-foreground">{shortRules(settings)}</span>
         </button>
         <div className="hidden flex-1 lg:block" />
@@ -277,7 +278,7 @@ export function MatchSetup({ groupId, presets, initialPresetId = null, initialZo
         <label htmlFor="new-preset-name" className="sr-only">
           {t("group.presets.name")}
         </label>
-        <Input id="new-preset-name" maxLength={40} value={presetNameDraft} onChange={(e) => setPresetNameDraft(e.target.value)} />
+        <Input id="new-preset-name" dir="auto" maxLength={40} value={presetNameDraft} onChange={(e) => setPresetNameDraft(e.target.value)} />
       </Sheet>
     </>
   );

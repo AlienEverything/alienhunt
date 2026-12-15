@@ -62,6 +62,7 @@ export function JoinCodeForm({ initialCode = "", autoFocus }: { initialCode?: st
       <div className="flex gap-2">
         <Input
           id="join-code"
+          dir="ltr"
           autoFocus={autoFocus}
           value={code}
           onChange={(e) => onCodeChange(e.target.value)}
@@ -74,7 +75,7 @@ export function JoinCodeForm({ initialCode = "", autoFocus }: { initialCode?: st
           maxLength={64}
           aria-invalid={error && !askPassword ? true : undefined}
           aria-describedby={error ? "join-error" : undefined}
-          className="flex-1 font-mono text-lg tracking-[0.2em] uppercase tabular"
+          className="flex-1 font-mono text-lg tracking-[0.2em] uppercase tabular rtl:text-end"
         />
         <Button type="submit" variant="secondary" disabled={busy || raw.length < 8}>
           {busy ? t("join.joining") : t("join.submit")}
@@ -85,7 +86,7 @@ export function JoinCodeForm({ initialCode = "", autoFocus }: { initialCode?: st
           <label htmlFor="join-password" className="text-sm font-medium">
             {t("join.password")}
           </label>
-          <Input id="join-password" type="password" autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
+          <Input id="join-password" dir="ltr" className="rtl:text-end" type="password" autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
         </div>
       )}
       {error && (

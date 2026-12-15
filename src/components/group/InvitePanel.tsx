@@ -41,13 +41,13 @@ export function InvitePanel({ groupId, groupName, inviteToken, joinCode, onRegen
         <div className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">{t("group.invite.code")}</span>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-2xl font-semibold tracking-[0.15em] tabular select-all">{code}</span>
+            <span dir="ltr" className="font-mono text-2xl font-semibold tracking-[0.15em] tabular select-all">{code}</span>
             <CopyButton value={code} label={t("group.invite.copyCode")} size="icon" variant="ghost" />
           </div>
         </div>
         <div className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">{t("group.invite.link")}</span>
-          <span className="truncate font-mono text-sm text-muted-foreground select-all">{url}</span>
+          <span dir="ltr" className="truncate font-mono text-sm text-muted-foreground select-all rtl:text-end">{url}</span>
         </div>
         <div className="flex flex-wrap gap-2">
           <CopyButton value={url} label={t("group.invite.copyLink")} variant="secondary" />

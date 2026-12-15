@@ -79,7 +79,7 @@ export function InviteScreen() {
                     <Lock aria-hidden className="size-4" />
                     {t("join.password")}
                   </label>
-                  <Input id="invite-password" type="password" autoComplete="off" required value={password} onChange={(e) => setPassword(e.target.value)} />
+                  <Input id="invite-password" dir="ltr" className="rtl:text-end" type="password" autoComplete="off" required value={password} onChange={(e) => setPassword(e.target.value)} />
                 </div>
               )
             )}

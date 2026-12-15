@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, ShieldCheck, Users, Zap } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
+import { LangToggle } from "@/components/layout/LangToggle";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { t } from "@/i18n";
@@ -24,6 +25,7 @@ export default function Landing() {
           <Button variant="ghost" render={<Link href="/signin" />} nativeButton={false}>
             {t("auth.signIn")}
           </Button>
+          <LangToggle />
           <ThemeToggle />
         </div>
       </header>

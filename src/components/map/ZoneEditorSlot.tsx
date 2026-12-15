@@ -418,10 +418,10 @@ export function ZoneEditorSlot({ zones, onChange, settings, issues, presetId, gr
               ))}
               <span aria-hidden className="mx-0.5 my-2 w-px bg-border" />
               <button type="button" className={toolBtn} onClick={undo} disabled={hist.past === 0 || !!previewRole} aria-label={t("common.undo")} title={t("common.undo")}>
-                <Undo2 aria-hidden className="size-5" />
+                <Undo2 aria-hidden className="size-5 rtl:-scale-x-100" />
               </button>
               <button type="button" className={toolBtn} onClick={redo} disabled={hist.future === 0 || !!previewRole} aria-label={t("editor.redo")} title={t("editor.redo")}>
-                <Redo2 aria-hidden className="size-5" />
+                <Redo2 aria-hidden className="size-5 rtl:-scale-x-100" />
               </button>
             </div>
             <div className="pointer-events-auto flex gap-1 rounded-xl border bg-background/95 p-0.5 shadow-sm backdrop-blur">
@@ -582,7 +582,7 @@ export function ZoneEditorSlot({ zones, onChange, settings, issues, presetId, gr
             <label htmlFor="layout-name" className="sr-only">
               {t("editor.layouts.name")}
             </label>
-            <Input id="layout-name" maxLength={40} placeholder={t("editor.layouts.name")} value={layoutName} onChange={(e) => setLayoutName(e.target.value)} />
+            <Input id="layout-name" dir="auto" maxLength={40} placeholder={t("editor.layouts.name")} value={layoutName} onChange={(e) => setLayoutName(e.target.value)} />
             <Button type="submit" disabled={!layoutName.trim() || zones.length === 0}>
               {t("common.save")}
             </Button>

@@ -165,3 +165,181 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Arabic is a joined script: letter-spacing breaks the joins. Unlayered, so it beats the `tracking-*`
+   utilities in @layer utilities. Mono digits and codes keep their spacing. */
+[class*="tracking-"]:lang(ar):not(.font-mono) {
+  letter-spacing: normal;
+}
+
+/* ── Language switch ───────────────────────────────────────────────────────────────────────────────
+   Physical left/right on purpose in this block: the motion encodes the target language's reading
+   direction (to Arabic: right → left; to English: left → right), not the current page's. */
+
+.lang-cap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 15%, transparent);
+  transition:
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+.lang-cap > * {
+  grid-area: 1 / 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  button:hover > .lang-cap {
+    box-shadow: inset 0 0 0 1px var(--primary-ink);
+    background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+  }
+}
+.lang-glyph:lang(ar) {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  /* Plex Sans Arabic sits high in its line box; nudge the letter to the optical centre of the cap. */
+  translate: 0 1px;
+}
+.lang-glyph:lang(en) {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.lang-glyph-next,
+.lang-beam {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lang-cap[data-fx] .lang-glyph-next {
+    display: block;
+  }
+  .lang-beam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: var(--primary);
+    box-shadow: 0 0 5px color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+  .lang-cap[data-fx] .lang-beam {
+    display: block;
+    animation:
+      lang-beam-rtl 300ms cubic-bezier(0.66, 0, 0.34, 1) both,
+      lang-beam-rest 900ms ease-in-out 300ms infinite alternate;
+  }
+  .lang-cap[data-fx="rtl"] .lang-glyph-now {
+    animation: lang-hide-to-left 300ms cubic-bezier(0.66, 0, 0.34, 1) both;
+  }
+  .lang-cap[data-fx="rtl"] .lang-glyph-next {
+    animation: lang-show-from-right 300ms cubic-bezier(0.66, 0, 0.34, 1) both;
+  }
+  .lang-cap[data-fx="ltr"] .lang-beam {
+    animation-name: lang-beam-ltr, lang-beam-rest;
+  }
+  .lang-cap[data-fx="ltr"] .lang-glyph-now {
+    animation: lang-hide-to-right 300ms cubic-bezier(0.66, 0, 0.34, 1) both;
+  }
+  .lang-cap[data-fx="ltr"] .lang-glyph-next {
+    animation: lang-show-from-left 300ms cubic-bezier(0.66, 0, 0.34, 1) both;
+  }
+}
+/* The beam travels the 24 px between the cap's edges (28 px cap − 4 px beam). */
+@keyframes lang-beam-rtl {
+  from { transform: translateX(24px); }
+  to { transform: translateX(0); }
+}
+@keyframes lang-beam-ltr {
+  from { transform: translateX(0); }
+  to { transform: translateX(24px); }
+}
+@keyframes lang-beam-rest {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
+@keyframes lang-hide-to-left {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 100% 0 0); }
+}
+@keyframes lang-show-from-right {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes lang-hide-to-right {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+@keyframes lang-show-from-left {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* ── Language page transition: the scanner beam ────────────────────────────────────────────────────
+   A cross-document view transition, opted in for every same-origin navigation, but lang-fx-script.ts
+   skips all of them except the language switch, which it tags lang-rtl / lang-ltr. Reduced motion:
+   no view transition at all. A band of brand green with scanlines (the ::view-transition backdrop)
+   sweeps across in the new reading direction: the old page is cut cleanly at its leading edge, the
+   new page materialises out of its trailing side. One registered property drives both snapshots. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+@property --ah-beam {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  /* Band width; its leading 45 % is solid green, the rest is where the new page fades in. */
+  --ah-band: clamp(76px, 20vw, 150px);
+}
+
+@keyframes ah-beam {
+  from { --ah-beam: 0; }
+  to { --ah-beam: 1; }
+}
+
+:root:active-view-transition-type(lang-rtl, lang-ltr)::view-transition {
+  background:
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px),
+    #23ca18;
+}
+:root:active-view-transition-type(lang-rtl, lang-ltr)::view-transition-old(root),
+:root:active-view-transition-type(lang-rtl, lang-ltr)::view-transition-new(root) {
+  animation: ah-beam 720ms cubic-bezier(0.66, 0, 0.34, 1) both;
+  mix-blend-mode: normal;
+}
+/* To Arabic: leading edge L = 100% − p·(100% + band) moves right → left. Old page left of L,
+   the band from L to L + band (solid for its first 45 %), the new page fading in across the rest. */
+:root:active-view-transition-type(lang-rtl)::view-transition-old(root) {
+  clip-path: inset(0 calc(var(--ah-beam) * (100% + var(--ah-band))) 0 0);
+}
+:root:active-view-transition-type(lang-rtl)::view-transition-new(root) {
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(100% - var(--ah-beam) * (100% + var(--ah-band)) + 0.45 * var(--ah-band)),
+    #000 calc(100% - var(--ah-beam) * (100% + var(--ah-band)) + var(--ah-band))
+  );
+}
+/* To English: the mirror. Leading edge R = p·(100% + band) moves left → right. */
+:root:active-view-transition-type(lang-ltr)::view-transition-old(root) {
+  clip-path: inset(0 0 0 calc(var(--ah-beam) * (100% + var(--ah-band))));
+}
+:root:active-view-transition-type(lang-ltr)::view-transition-new(root) {
+  mask-image: linear-gradient(
+    to left,
+    transparent calc(100% - var(--ah-beam) * (100% + var(--ah-band)) + 0.45 * var(--ah-band)),
+    #000 calc(100% - var(--ah-beam) * (100% + var(--ah-band)) + var(--ah-band))
+  );
+}

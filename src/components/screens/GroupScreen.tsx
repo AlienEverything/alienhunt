@@ -71,7 +71,7 @@ export function GroupScreen() {
                   {g.joinCode && (
                     <>
                       {" · "}
-                      {t("group.codeInline")} <span className="font-mono tabular">{formatJoinCode(g.joinCode)}</span>
+                      {t("group.codeInline")} <span dir="ltr" className="font-mono tabular">{formatJoinCode(g.joinCode)}</span>
                     </>
                   )}
                 </p>
@@ -120,7 +120,7 @@ export function GroupScreen() {
             </Section>
 
             <Button variant="ghost" className="self-start text-danger" onClick={() => setLeaving(true)}>
-              <LogOut aria-hidden />
+              <LogOut aria-hidden className="rtl:-scale-x-100" />
               {t("group.leave")}
             </Button>
 

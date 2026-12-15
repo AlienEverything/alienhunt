@@ -23,6 +23,7 @@ export function ProfileFields({ value, onChange }: { value: ProfileDraft; onChan
           </label>
           <Input
             id="displayName"
+            dir="auto"
             name="nickname"
             autoComplete="nickname"
             enterKeyHint="done"

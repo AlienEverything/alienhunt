@@ -26,7 +26,7 @@ export function GroupFields({ value, onChange, editing, hasPassword }: { value: 
         <label htmlFor="group-name" className="text-sm font-medium">
           {t("group.form.name")}
         </label>
-        <Input id="group-name" maxLength={40} required value={value.name} placeholder={t("group.form.namePlaceholder")} autoComplete="off" onChange={(e) => set("name", e.target.value)} />
+        <Input id="group-name" dir="auto" maxLength={40} required value={value.name} placeholder={t("group.form.namePlaceholder")} autoComplete="off" onChange={(e) => set("name", e.target.value)} />
       </div>
       <div className="flex flex-col gap-2">
         <span className="text-sm font-medium">{t("group.form.icon")}</span>
@@ -64,6 +64,8 @@ export function GroupFields({ value, onChange, editing, hasPassword }: { value: 
         {value.usePassword && (
           <Input
             type="password"
+            dir="ltr"
+            className="rtl:text-end"
             autoComplete="new-password"
             minLength={4}
             maxLength={64}

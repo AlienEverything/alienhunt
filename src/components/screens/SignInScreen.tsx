@@ -43,13 +43,13 @@ export function SignInScreen() {
             <label htmlFor="username" className="text-sm font-medium">
               {t("auth.username")}
             </label>
-            <Input id="username" name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={username} onChange={(e) => setUsername(e.target.value)} />
+            <Input id="username" dir="ltr" className="rtl:text-end" name="username" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required value={username} onChange={(e) => setUsername(e.target.value)} />
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="password" className="text-sm font-medium">
               {t("auth.password")}
             </label>
-            <Input id="password" name="password" type="password" autoComplete="current-password" required enterKeyHint="go" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Input id="password" dir="ltr" className="rtl:text-end" name="password" type="password" autoComplete="current-password" required enterKeyHint="go" value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
           {error && (
             <p role="alert" className="text-sm font-medium text-danger">

@@ -97,7 +97,7 @@ export function ZonePanel(p: ZonePanelProps) {
         <label htmlFor={`${idBase}-name`} className="text-sm font-medium">
           {t("editor.name")}
         </label>
-        <Input id={`${idBase}-name`} maxLength={40} value={z.name} onChange={(e) => onPatch({ name: e.target.value })} onBlur={() => !z.name.trim() && onPatch({ name: t(`zoneTypes.${z.type}`) })} />
+        <Input id={`${idBase}-name`} dir="auto" maxLength={40} value={z.name} onChange={(e) => onPatch({ name: e.target.value })} onBlur={() => !z.name.trim() && onPatch({ name: t(`zoneTypes.${z.type}`) })} />
       </div>
 
       <fieldset className="flex flex-col gap-2">

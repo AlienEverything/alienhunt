@@ -419,7 +419,7 @@ export function LiveMatchSlot({ view, match }: LiveMatchSlotProps) {
                       <>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem variant="destructive" className="min-h-11" onClick={() => setConfirm("leave")}>
-                          <LogOut aria-hidden />
+                          <LogOut aria-hidden className="rtl:-scale-x-100" />
                           {t("live.leave.button")}
                         </DropdownMenuItem>
                       </>
